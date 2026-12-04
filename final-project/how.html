@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How | Universal Design Movement</title>
+  <link rel="stylesheet" href="final.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <p class="site-title"><a href="index.html">UD // Web Movement</a></p>
+    <nav aria-label="Main Navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="what.html">What</a></li>
+        <li><a href="why.html">Why</a></li>
+        <li><a href="how.html" aria-current="page">How</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <span class="eyebrow">03 / Implementation</span>
+    <h1>How: Accessible Code &amp; Layout Techniques</h1>
+    <p class="lead">
+      You don’t need heavy libraries to build an inclusive site. Clean HTML semantics and modern CSS do 90% of the heavy lifting when written with intent.
+    </p>
+
+    <section class="topic-section" aria-labelledby="forms-tables-heading">
+      <h2 id="forms-tables-heading">Forms and Tables</h2>
+      <p>
+        Screen readers navigate data tables and forms programmatically. Without explicit HTML relationships, users hear disconnected values with zero context.
+      </p>
+      <ul>
+        <li><strong>Tables:</strong> Always add a <code>&lt;caption&gt;</code>, mark headers with <code>&lt;th&gt;</code>, and bind cells using <code>scope="col"</code> or <code>scope="row"</code>.</li>
+        <li><strong>Forms:</strong> Connect every input to a visible <code>&lt;label&gt;</code> via matching <code>for</code> and <code>id</code> attributes, and group related inputs with <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>.</li>
+      </ul>
+
+      <figure class="table-wrapper">
+        <figcaption>Site Color Palette Contrast Ratios Against Warm Cream (#FAF8F5)</figcaption>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Color Role</th>
+              <th scope="col">Hex Code</th>
+              <th scope="col">Contrast Ratio</th>
+              <th scope="col">WCAG Rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Deep Navy Primary</th>
+              <td><code>#0F2C59</code></td>
+              <td>13.5 : 1</td>
+              <td>AAA (Pass)</td>
+            </tr>
+            <tr>
+              <th scope="row">Charcoal Body Text</th>
+              <td><code>#2D343A</code></td>
+              <td>11.8 : 1</td>
+              <td>AAA (Pass)</td>
+            </tr>
+            <tr>
+              <th scope="row">Ocean Accent Blue</th>
+              <td><code>#16508E</code></td>
+              <td>7.6 : 1</td>
+              <td>AAA (Pass)</td>
+            </tr>
+          </tbody>
+        </table>
+      </figure>
+
+      <h3>Live Accessible Form Pattern</h3>
+      <form action="#" method="post" onsubmit="event.preventDefault(); document.getElementById('form-status').textContent = 'Thanks! Your feedback was submitted accessibly.';">
+        <fieldset>
+          <legend>Share a Universal Design Tip</legend>
+          <p class="form-group">
+            <label for="user-name">Full Name (Required)</label>
+            <input type="text" id="user-name" name="user-name" required autocomplete="name">
+          </p>
+          <p class="form-group">
+            <label for="user-email">Email Address (Required)</label>
+            <input type="email" id="user-email" name="user-email" required autocomplete="email">
+          </p>
+          <button type="submit" class="btn">Send Feedback</button>
+          <output id="form-status" class="status-msg" aria-live="polite"></output>
+        </fieldset>
+      </form>
+    </section>
+
+    <section class="topic-section" aria-labelledby="css-heading">
+      <h2 id="css-heading">Accessible CSS</h2>
+      <p>
+        CSS controls visual presentation without breaking document structure. Follow these non-negotiable rules:
+      </p>
+      <ul>
+        <li><strong>High Contrast:</strong> Hit at least <code>4.5:1</code> for body text and <code>3:1</code> for UI borders and large headings. Never rely on color alone to signal errors or states.</li>
+        <li><strong>Visible Focus Rings:</strong> Never write <code>outline: none</code> without styling a bold <code>:focus-visible</code> indicator for keyboard navigators.</li>
+        <li><strong>Fluid Type &amp; Reduced Motion:</strong> Size typography in <code>rem</code> units so layouts scale cleanly at 200% zoom, and disable transitions inside <code>@media (prefers-reduced-motion: reduce)</code>.</li>
+      </ul>
+    </section>
+
+    <section class="topic-section" aria-labelledby="layout-heading">
+      <h2 id="layout-heading">Grids and Flexbox</h2>
+      <p>
+        CSS Grid and Flexbox let you build mobile-first layouts that reflow naturally across any screen size without horizontal scrollbars. Keep one golden rule in mind: <strong>visual order must match DOM source order</strong>. Avoid using CSS <code>order</code> or <code>flex-direction: row-reverse</code> on interactive elements, because keyboard Tab order always follows your HTML source—not your CSS layout.
+      </p>
+    </section>
+
+    <nav class="page-pagination" aria-label="Page sequence">
+      <a href="why.html" class="btn btn-outline">&larr; Back: Why</a>
+      <a href="index.html" class="btn">Return Home &rarr;</a>
+    </nav>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Universal Design Web Movement &mdash; Built mobile-first, semantic, and WCAG AAA compliant.</p>
+  </footer>
+</body>
+</html>
