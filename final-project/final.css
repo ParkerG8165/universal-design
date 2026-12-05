@@ -514,18 +514,19 @@ textarea:focus {
 }
 
 footer {
-  max-width: 1120px;
-  width: calc(100% - 2rem);
-  margin: 2.75rem auto 1.75rem;
+  width: 100%;
+  margin: 2.5rem 0 0;
   background-color: var(--primary-blue);
-  border: 2.5px solid var(--primary-blue);
-  border-radius: 999px;
-  box-shadow: 5px 5px 0 var(--icy-blue);
+  border-top: 3px solid var(--icy-blue);
   color: var(--white);
   text-align: center;
-  padding: 1.1rem 1.5rem;
+  padding: 0.75rem 1.5rem;
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
+}
+
+footer p {
+  margin: 0;
 }
 
 @media (min-width: 768px) {
