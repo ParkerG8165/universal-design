@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How | Universal Design Movement</title>
+  <title>How | Universal Design Guide</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Syne:wght@700;800&display=swap">
   <link rel="stylesheet" href="final.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <header>
-    <p class="site-title"><a href="index.html">UD // Web Movement</a></p>
+<header>
+    <p class="site-title"><a href="index.html">Universal Design Guide</a></p>
     <nav aria-label="Main Navigation">
       <ul>
         <li><a href="index.html">Home</a></li>
@@ -22,24 +23,24 @@
   </header>
 
   <main id="main-content">
-    <span class="eyebrow">03 / Implementation</span>
-    <h1>How: Accessible Code &amp; Layout Techniques</h1>
+    <span class="eyebrow">03 / Code</span>
+    <h1>How: Accessible HTML &amp; CSS</h1>
     <p class="lead">
-      You don’t need heavy libraries to build an inclusive site. Clean HTML semantics and modern CSS do 90% of the heavy lifting when written with intent.
+      You do not need heavy JavaScript libraries to build an accessible site. Clean semantic HTML and modern CSS cover most of the work when written with care.
     </p>
 
     <section class="topic-section" aria-labelledby="forms-tables-heading">
       <h2 id="forms-tables-heading">Forms and Tables</h2>
       <p>
-        Screen readers navigate data tables and forms programmatically. Without explicit HTML relationships, users hear disconnected values with zero context.
+        Screen readers navigate tables and forms through their HTML tags. Without clear markup connecting headers and labels, users hear disconnected values with no context.
       </p>
       <ul>
-        <li><strong>Tables:</strong> Always add a <code>&lt;caption&gt;</code>, mark headers with <code>&lt;th&gt;</code>, and bind cells using <code>scope="col"</code> or <code>scope="row"</code>.</li>
-        <li><strong>Forms:</strong> Connect every input to a visible <code>&lt;label&gt;</code> via matching <code>for</code> and <code>id</code> attributes, and group related inputs with <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>.</li>
+        <li><strong>Tables:</strong> Include a caption, use <code>&lt;th&gt;</code> for headers, and connect cells with <code>scope="col"</code> or <code>scope="row"</code>.</li>
+        <li><strong>Forms:</strong> Pair every input with a visible <code>&lt;label&gt;</code> using matching <code>for</code> and <code>id</code> attributes, and group related fields with <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>.</li>
       </ul>
 
       <figure class="table-wrapper">
-        <figcaption>Site Color Palette Contrast Ratios Against Warm Cream (#FAF8F5)</figcaption>
+        <figcaption>Palette Contrast Ratios Against Light Sky Blue (#EBF4FF)</figcaption>
         <table>
           <thead>
             <tr>
@@ -53,39 +54,39 @@
             <tr>
               <th scope="row">Deep Navy Primary</th>
               <td><code>#0F2C59</code></td>
-              <td>13.5 : 1</td>
+              <td>12.5 : 1</td>
               <td>AAA (Pass)</td>
             </tr>
             <tr>
-              <th scope="row">Charcoal Body Text</th>
-              <td><code>#2D343A</code></td>
-              <td>11.8 : 1</td>
+              <th scope="row">Slate Body Text</th>
+              <td><code>#1E293B</code></td>
+              <td>13.2 : 1</td>
               <td>AAA (Pass)</td>
             </tr>
             <tr>
               <th scope="row">Ocean Accent Blue</th>
               <td><code>#16508E</code></td>
-              <td>7.6 : 1</td>
+              <td>7.2 : 1</td>
               <td>AAA (Pass)</td>
             </tr>
           </tbody>
         </table>
       </figure>
 
-      <h3>Live Accessible Form Pattern</h3>
-      <form action="#" method="post" onsubmit="event.preventDefault(); document.getElementById('form-status').textContent = 'Thanks! Your feedback was submitted accessibly.';">
+      <h3>Accessible Form Example</h3>
+      <form action="#form-submitted" method="get">
         <fieldset>
-          <legend>Share a Universal Design Tip</legend>
+          <legend>Drop a Universal Design Tip</legend>
           <p class="form-group">
-            <label for="user-name">Full Name (Required)</label>
+            <label for="user-name">Name (Required)</label>
             <input type="text" id="user-name" name="user-name" required autocomplete="name">
           </p>
           <p class="form-group">
-            <label for="user-email">Email Address (Required)</label>
+            <label for="user-email">Email (Required)</label>
             <input type="email" id="user-email" name="user-email" required autocomplete="email">
           </p>
           <button type="submit" class="btn">Send Feedback</button>
-          <output id="form-status" class="status-msg" aria-live="polite"></output>
+          <p id="form-submitted" class="status-msg" role="status">Thanks! Your feedback was submitted using pure HTML.</p>
         </fieldset>
       </form>
     </section>
@@ -93,25 +94,25 @@
     <section class="topic-section" aria-labelledby="css-heading">
       <h2 id="css-heading">Accessible CSS</h2>
       <p>
-        CSS controls visual presentation without breaking document structure. Follow these non-negotiable rules:
+        CSS controls visual styling without changing the underlying document structure. Keep these three habits in mind:
       </p>
       <ul>
-        <li><strong>High Contrast:</strong> Hit at least <code>4.5:1</code> for body text and <code>3:1</code> for UI borders and large headings. Never rely on color alone to signal errors or states.</li>
-        <li><strong>Visible Focus Rings:</strong> Never write <code>outline: none</code> without styling a bold <code>:focus-visible</code> indicator for keyboard navigators.</li>
-        <li><strong>Fluid Type &amp; Reduced Motion:</strong> Size typography in <code>rem</code> units so layouts scale cleanly at 200% zoom, and disable transitions inside <code>@media (prefers-reduced-motion: reduce)</code>.</li>
+        <li><strong>Color Contrast:</strong> Hit at least <code>4.5:1</code> on body text and <code>3:1</code> on UI borders and large headings. Never rely on color alone to show errors or states.</li>
+        <li><strong>Focus States:</strong> Never remove outlines with <code>outline: none</code> unless you replace them with a visible <code>:focus-visible</code> style for keyboard users.</li>
+        <li><strong>Relative Units &amp; Motion:</strong> Use <code>rem</code> and <code>em</code> so text scales cleanly at 200% zoom, and disable animations inside <code>@media (prefers-reduced-motion: reduce)</code>.</li>
       </ul>
     </section>
 
     <section class="topic-section" aria-labelledby="layout-heading">
       <h2 id="layout-heading">Grids and Flexbox</h2>
       <p>
-        CSS Grid and Flexbox let you build mobile-first layouts that reflow naturally across any screen size without horizontal scrollbars. Keep one golden rule in mind: <strong>visual order must match DOM source order</strong>. Avoid using CSS <code>order</code> or <code>flex-direction: row-reverse</code> on interactive elements, because keyboard Tab order always follows your HTML source—not your CSS layout.
+        CSS Grid and Flexbox let mobile-first layouts reflow smoothly across screen sizes without horizontal scrollbars. Always keep <strong>visual order aligned with DOM source order</strong>. Avoid using CSS <code>order</code> or <code>flex-direction: row-reverse</code> on interactive elements, because keyboard Tab order follows your HTML source rather than your CSS layout.
       </p>
     </section>
 
     <nav class="page-pagination" aria-label="Page sequence">
-      <a href="why.html" class="btn btn-outline">&larr; Back: Why</a>
-      <a href="index.html" class="btn">Return Home &rarr;</a>
+      <a href="why.html" class="btn btn-outline">&larr; Why</a>
+      <a href="index.html" class="btn">Back to Home &rarr;</a>
     </nav>
   </main>
 

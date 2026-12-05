@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>What | Universal Design Movement</title>
+  <title>What | Universal Design Guide</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Syne:wght@700;800&display=swap">
   <link rel="stylesheet" href="final.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header>
-    <p class="site-title"><a href="index.html">UD // Web Movement</a></p>
+    <p class="site-title"><a href="index.html">Universal Design Guide</a></p>
     <nav aria-label="Main Navigation">
       <ul>
         <li><a href="index.html">Home</a></li>
@@ -22,52 +23,52 @@
   </header>
 
   <main id="main-content">
-    <span class="eyebrow">01 / Foundations</span>
+    <span class="eyebrow">01 / Concepts</span>
     <h1>What: Core Concepts &amp; Standards</h1>
     <p class="lead">
-      Universal design isn’t a bolt-on checklist at the end of a sprint. It’s a design philosophy rooted in cognitive psychology, human-centered research, and open W3C standards.
+      Universal design works best when you treat it as part of your normal design process instead of a final QA checklist. It comes down to understanding how people use interfaces and relying on the web standards built to support them.
     </p>
 
     <section class="topic-section" aria-labelledby="norman-heading">
       <h2 id="norman-heading">Norman’s Design Concepts</h2>
       <p>
-        Cognitive scientist Don Norman established the core principles that make digital and physical interfaces feel effortless rather than frustrating:
+        Cognitive scientist Don Norman outlined four core ideas that explain why some interfaces feel intuitive while others feel confusing:
       </p>
       <ul>
-        <li><strong>Affordances:</strong> The possible actions an element allows (e.g., a native <code>&lt;button&gt;</code> affords pressing via mouse, touch, or keyboard).</li>
-        <li><strong>Signifiers:</strong> Visual or non-visual cues that communicate where and how to act (e.g., underlined links, clear button borders, and descriptive labels).</li>
-        <li><strong>Feedback:</strong> Immediate, unmistakable confirmation that an action worked (e.g., visible focus rings, status messages, and form validation).</li>
-        <li><strong>Conceptual Models:</strong> Aligning how an interface behaves with how users naturally expect it to work.</li>
+        <li><strong>Affordances:</strong> What an element lets you do (a native <code>&lt;button&gt;</code> can be clicked, tapped, or triggered with Enter and Space).</li>
+        <li><strong>Signifiers:</strong> Visual or non-visual clues showing where to act (underlined links, clear button borders, and descriptive labels).</li>
+        <li><strong>Feedback:</strong> Immediate confirmation that something happened (visible focus rings, loading indicators, and form alerts).</li>
+        <li><strong>Conceptual Models:</strong> Designing controls so they behave the way a user already expects them to work.</li>
       </ul>
     </section>
 
     <section class="topic-section" aria-labelledby="ucd-heading">
       <h2 id="ucd-heading">User-Centered Design (UCD)</h2>
       <p>
-        User-Centered Design flips traditional engineering on its head: instead of forcing people to adapt to rigid software, we shape technology around real human diversity. UCD brings people with visual, auditory, motor, and cognitive differences directly into research, prototyping, and usability testing from day one.
+        User-Centered Design starts with real people instead of forcing users to figure out rigid software. In practice, that means bringing people with visual, auditory, motor, and cognitive disabilities into user research and usability testing from the beginning of a project.
       </p>
     </section>
 
     <section class="topic-section" aria-labelledby="aria-heading">
       <h2 id="aria-heading">WAI-ARIA</h2>
       <p>
-        <strong>Web Accessibility Initiative – Accessible Rich Internet Applications (WAI-ARIA)</strong> is a W3C specification that bridges semantic gaps in complex, interactive interfaces. When native HTML isn’t enough—like custom tabs, modals, or live status updates—ARIA supplies explicit <em>roles</em>, <em>states</em>, and <em>properties</em> so assistive technologies like screen readers understand what is happening on screen.
+        <strong>Web Accessibility Initiative – Accessible Rich Internet Applications (WAI-ARIA)</strong> is a W3C spec that fills in semantic gaps for custom UI components. When standard HTML falls short (such as custom tabs, modals, or live status updates), ARIA adds <em>roles</em>, <em>states</em>, and <em>properties</em> so screen readers can announce what is happening.
       </p>
       <aside class="callout">
-        <p><strong>First Rule of ARIA:</strong> Never use ARIA if a native HTML element (like <code>&lt;button&gt;</code>, <code>&lt;nav&gt;</code>, or <code>&lt;dialog&gt;</code>) already gives you the semantics and keyboard behavior out of the box.</p>
+        <p><strong>Rule #1 of ARIA:</strong> Skip ARIA whenever a native HTML element (like <code>&lt;button&gt;</code>, <code>&lt;nav&gt;</code>, or <code>&lt;dialog&gt;</code>) already gives you the right behavior out of the box.</p>
       </aside>
     </section>
 
     <section class="topic-section" aria-labelledby="ixd-heading">
       <h2 id="ixd-heading">Interaction Design Theory (IxD)</h2>
       <p>
-        Interaction Design shapes the ongoing conversation between a person and a digital product across words, visuals, physical input devices (keyboards, touchscreens, voice, switches), time, and system behavior. Great IxD lowers cognitive load, prevents accidental errors, and guarantees predictable navigation regardless of how someone interacts with your site.
+        Interaction Design looks at the back-and-forth between a person and a product across copy, visuals, physical inputs (mouse, keyboard, touch, and voice), timing, and system responses. Strong IxD lowers cognitive load, helps prevent user errors, and keeps navigation predictable on any device.
       </p>
     </section>
 
     <nav class="page-pagination" aria-label="Page sequence">
-      <a href="index.html" class="btn btn-outline">&larr; Back: Home</a>
-      <a href="why.html" class="btn">Next: Why It Matters &rarr;</a>
+      <a href="index.html" class="btn btn-outline">&larr; Home</a>
+      <a href="why.html" class="btn">Next: Why &rarr;</a>
     </nav>
   </main>
 
